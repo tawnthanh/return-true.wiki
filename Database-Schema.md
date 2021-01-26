@@ -1,1 +1,100 @@
 https://drawsql.app/app-academy-17/diagrams/returntrue/embed
+
+## 1. Users
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|username|string(50)|not null|
+|email|string(255)|not null|
+|hashedPassword|binary|not null|
+- One-to-one relationship association with "Profiles" table
+- One-to-many relationship association with "Requests" table
+- Many-to-many relationship association with "Interests" table through "usersInterests"
+- One-to-many relationship association with "Dialogs" table as "user1"
+- One-to-many relationship association with "Dialogs" table as "user2"
+
+## 2. Profile
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|userId| integer|FK "Users"|
+|firstName|string(50)||
+|lastName|string(50)||
+|image|base 64||
+|bio|string(2000)||
+|locationId|integer|FK "Locations"|
+|inPerson|boolean||
+|level|integer||
+|frequencyId|integer|FK "Frequencies"|
+|projectInterest|boolean|default=false|
+|mentor|boolean|default=false|
+- One-to-one relationship association with "Users" table
+- One-to-many relationship association with "Locations" table
+
+## 3. Locations
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|stateId|integer|FK "States", not null|
+|city|string(50)|not null|
+- One-to-many relationship association with "Profiles" table
+- One-to-many relationship association with "States" table
+
+## 4. States
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|state|string(20)|not null|
+|abbr|string(2)|not null|
+- One-to-many relationship association with "Locations" table
+
+## 5. Requests
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|userId| integer|FK "Users"|
+|active|boolean|default=true|
+- One-to-many relationship association with "Users" table
+- One-to-many relationship association with "Answers" table
+
+## 6. Questions
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|question|string(255)|not null|
+|options|string(2000)||
+|questionType|integer||
+|weight|integer||
+- One-to-many relationship association with "Answers" table
+
+## 7. Interests
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|interest|string(50)|not null|
+- Many-to-many relationship association with "Users" table through "usersInterests"
+
+## 7. Languages
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|type|string(50)|not null|
+- Many-to-many relationship association with "Profile" table through "usersLanguages"
+
+## 8. Dialogs
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|user1| integer|FK "Users"|
+|user2| integer|FK "Users"|
+- One-to-many relationship association with "Dialogs" table as "user1"
+- One-to-many relationship association with "Dialogs" table as "user2"
+
+## 9. Messages
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|dialogId| integer|FK "Dialogs"|
+|message|string(2000)|not null|
+|isRead|boolean|default=false|
+- One-to-many relationship association with "Dialogs" table
