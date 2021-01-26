@@ -30,6 +30,7 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 |mentor|boolean|default=false|
 - One-to-one relationship association with "Users" table
 - One-to-many relationship association with "Locations" table
+- One-to-many relationship association with "Frequencies" table
 
 ## 3. Locations
 | Column | Type | Details |
@@ -40,7 +41,7 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 - One-to-many relationship association with "Profiles" table
 - One-to-many relationship association with "States" table
 
-## 4. States
+## 4. States (pre-seeded)
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
@@ -48,7 +49,14 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 |abbr|string(2)|not null|
 - One-to-many relationship association with "Locations" table
 
-## 5. Requests
+## 5. Frequencies (pre-seeded)
+| Column | Type | Details |
+|--------|------|---------|
+|id      |serial|PK       |
+|type|string(255)|not nul|
+- One-to-many relationship association with "Profile" table
+
+## 6. Requests
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
@@ -57,7 +65,7 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 - One-to-many relationship association with "Users" table
 - One-to-many relationship association with "Answers" table
 
-## 6. Questions
+## 7. Questions (pre-seeded)
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
@@ -67,21 +75,21 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 |weight|integer||
 - One-to-many relationship association with "Answers" table
 
-## 7. Interests
+## 8. Interests
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
 |interest|string(50)|not null|
 - Many-to-many relationship association with "Users" table through "usersInterests"
 
-## 7. Languages
+## 9. Languages (pre-seeded)
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
 |type|string(50)|not null|
 - Many-to-many relationship association with "Profile" table through "usersLanguages"
 
-## 8. Dialogs
+## 10. Dialogs
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
@@ -90,7 +98,7 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 - One-to-many relationship association with "Dialogs" table as "user1"
 - One-to-many relationship association with "Dialogs" table as "user2"
 
-## 9. Messages
+## 11. Messages
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
