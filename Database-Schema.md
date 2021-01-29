@@ -10,8 +10,8 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 - One-to-one relationship association with "Profiles" table
 - One-to-many relationship association with "Requests" table
 - Many-to-many relationship association with "Interests" table through "usersInterests"
-- One-to-many relationship association with "Dialogs" table as "user1"
-- One-to-many relationship association with "Dialogs" table as "user2"
+- One-to-many relationship association with "Dialogues" table as "user1"
+- One-to-many relationship association with "Dialogues" table as "user2"
 
 ## 2. Profile
 | Column | Type | Details |
@@ -89,20 +89,20 @@ https://drawsql.app/app-academy-17/diagrams/returntrue/embed
 |type|string(50)|not null|
 - Many-to-many relationship association with "Profile" table through "usersLanguages"
 
-## 10. Dialogs
+## 10. Dialogues
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
 |user1| integer|FK "Users"|
 |user2| integer|FK "Users"|
-- One-to-many relationship association with "Dialogs" table as "user1"
-- One-to-many relationship association with "Dialogs" table as "user2"
+- One-to-many relationship association with "Dialogues" table as "user1"
+- One-to-many relationship association with "Dialogues" table as "user2"
 
 ## 11. Messages
 | Column | Type | Details |
 |--------|------|---------|
 |id      |serial|PK       |
-|dialogId| integer|FK "Dialogs"|
+|dialogueId| integer|FK "Dialogues"|
 |message|string(2000)|not null|
 |isRead|boolean|default=false|
-- One-to-many relationship association with "Dialogs" table
+- One-to-many relationship association with "Dialogues" table
